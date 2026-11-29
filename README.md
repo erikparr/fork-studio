@@ -56,6 +56,6 @@ MuScriptor's weights are not in this repo. They download on first use (the large
 
 ## Licenses
 
-- This repo's own code: see [LICENSE](LICENSE).
+- This repo's own code (the app, `drumify.py`, `synth-cli/`, `setup.sh`): MIT, see [LICENSE](LICENSE).
 - MuScriptor: code MIT; the model weights are CC BY-NC 4.0, non-commercial use only. You must hold the rights to the audio you transcribe.
 - tearout-gun (the synth engines) is by lyramakesmusic and is **not** included: `setup.sh` clones it from its public GitHub repo at a pinned commit. It has no license file, so treat it as all rights reserved: use it for yourself, don't redistribute it or sell renders as a product.
