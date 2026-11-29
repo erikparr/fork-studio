@@ -1,0 +1,23 @@
+{
+  "_doc": "Maps MIDI notes to engine voices. from: preset name | patch .json path | roll:<family>:<seed>. set: param overrides. gain: dB. decay: fade-out ms after onset (0 = full sound). choke: a new hit cuts the previous one of this voice. tune: semitones (resample). tuneStep: extra semitones per position in notes (toms). pitched: set the patch note from the MIDI note, folded into the engine range. chokeGroup: share a choke with another voice (open/closed hat). track: match a named MIDI track instead of the drum channel (only with --bass).",
+  "voices": {
+    "kick":   { "notes": [35, 36], "from": "808", "gain": 0, "decay": 450, "choke": true },
+    "snare":  { "notes": [38, 40], "from": "roll:snare:7", "gain": -2, "choke": true },
+    "rim":    { "notes": [37], "from": "roll:snare:3", "gain": -8, "decay": 90, "tune": 7 },
+    "clap":   { "notes": [39], "from": "roll:snare:11", "gain": -4 },
+    "hat":    { "notes": [42, 44], "from": "init", "gain": -12, "decay": 70, "choke": true,
+                "set": { "engine": 3, "w_s_type": 4, "w_s_metal": 0, "w_s_metal_f": 6000, "w_a_len": 120, "w_a_att": 0, "w_a_dec": 50,
+                         "w_f_type": 2, "w_f_start": 7000, "w_f_peak": 9000, "w_f_end": 7000, "w_x_rev": -60, "w_x_width": 0.3 } },
+    "openhat":{ "notes": [46], "from": "init", "gain": -12, "choke": true, "chokeGroup": "hat",
+                "set": { "engine": 3, "w_s_type": 4, "w_s_metal": 0, "w_s_metal_f": 6000, "w_a_len": 450, "w_a_att": 0, "w_a_dec": 300,
+                         "w_f_type": 2, "w_f_start": 6000, "w_f_peak": 8000, "w_f_end": 6000, "w_x_rev": -30, "w_x_width": 0.5 } },
+    "crash":  { "notes": [49, 52, 55, 57], "from": "init", "gain": -10,
+                "set": { "engine": 3, "w_s_type": 4, "w_s_metal": 0, "w_s_metal_f": 3500, "w_a_len": 2500, "w_a_att": 0, "w_a_dec": 1800,
+                         "w_f_type": 2, "w_f_start": 2500, "w_f_peak": 5000, "w_f_end": 3000, "w_x_rev": -16, "w_x_width": 0.9 } },
+    "ride":   { "notes": [51, 53, 59], "from": "init", "gain": -14, "decay": 500,
+                "set": { "engine": 3, "w_s_type": 4, "w_s_metal": 0, "w_s_metal_f": 4500, "w_a_len": 700, "w_a_att": 0, "w_a_dec": 500,
+                         "w_f_type": 1, "w_f_start": 5000, "w_f_peak": 6000, "w_f_end": 5000, "w_x_rev": -24 } },
+    "tom":    { "notes": [41, 43, 45, 47, 48, 50], "from": "rivet E", "gain": -4, "decay": 400, "choke": true, "tuneStep": 2 },
+    "bass":   { "track": "bass", "from": "808", "gain": -2, "choke": true, "pitched": true }
+  }
+}

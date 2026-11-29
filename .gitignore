@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+vendor/
+# renders, transcriptions and source audio stay local
+out/
+songs/
+*.flac
+*.wav
+*.mp3
+*.png
+.DS_Store

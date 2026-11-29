@@ -1,0 +1,8 @@
+[project]
+name = "fork-studio"
+version = "0.1.0"
+description = "Fork Studio: audio to per-instrument MIDI, re-voiced with generated sounds"
+requires-python = ">=3.13"
+dependencies = [
+    "muscriptor>=0.2.1",
+]
